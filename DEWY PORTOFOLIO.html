@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Dewy Sheilla Pratama</title>
+
+    <!-- Google Fonts --> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style> 
+    *{ 
+        margin:0; 
+        padding:0; 
+        box-sizing:border-box; 
+        scroll-behavior:smooth; 
+        font-family:'Poppins',sans-serif; 
+    }
+
+    body{ 
+        background:#0f0f0f; 
+        color:white; 
+        overflow-x: hidden; 
+        position: relative;
+    }
+    /* Background Glow */
+    body::before{
+        content:''; 
+        position: fixed; 
+        top:-200px; 
+        left:-200px; 
+        width:500px; 
+        height:500px; 
+        background: rgba(139, 94, 60, 0.25); 
+        border-radius:50%; 
+        filter: blur(120px); 
+        z-index:-1; 
+    }
+
+    body::after{ 
+        content:''; 
+        position: fixed; 
+        bottom:-200px; 
+        right:-200px; 
+        width:500px; 
+        height:500px; 
+        background: rgba(196,154,108,0.20); 
+        border-radius:50%; 
+        filter: blur(120px); 
+        z-index:-1; 
+    }
+
+    :root{ 
+        --primary:#8B5E3C; 
+        --secondary:#C49A6C; 
+        --dark:#121212; 
+        --card:#1d1d1d; 
+    }
+
+    nav{ 
+        position:fixed; 
+        width:100%; 
+        top:0; 
+        z-index:1000; 
+        background:rgba(18,18,18,0.95); 
+        backdrop-filter:blur(10px); 
+        padding:18px 10%; 
+        display:flex; 
+        justify-content:space-between; 
+        align-items:center; 
+    }
+
+    .logo{ 
+        font-size:1.5rem; 
+        font-weight:700; 
+        color:var(--secondary); 
+    }
+
+    nav ul{ 
+        display:flex; 
+        list-style:none; 
+        gap:25px; 
+    }
+
+    nav ul li a{ 
+        text-decoration:none; 
+        color:white; 
+        transition:.3s; 
+    }
+
+    nav ul li a:hover{ 
+        color:var(--secondary); 
+    }
+
+    section{ 
+        padding:100px 10%; 
+    }
+
+    .hero{ 
+        min-height:100vh; 
+        display:flex; 
+        align-items:center; 
+        justify-content:space-between; 
+        gap:50px; 
+        position:relative;
+    }
+
+    .hero::before{ 
+        content:''; 
+        position:absolute; 
+        width:350px; 
+        height:350px; 
+        background:rgba(196,154,108,0.12); 
+        border-radius:50%; 
+        filter:blur(100px); 
+        top:20%; left:10%; 
+        z-index:-1; 
+    }
+
+    .hero-text h1{ 
+        font-size:3rem; 
+    } 
+    
+    .hero-text span{ 
+        color:var(--secondary); 
+    } 
+    
+    .hero-text p{ 
+        margin:20px 0; 
+        color:#ccc; 
+    }
+
+    .btn{ 
+        display:inline-block; 
+        padding:12px 25px; 
+        background:var(--primary); 
+        color:white; 
+        border-radius:30px; 
+        text-decoration:none; 
+        transition:.3s; 
+    }
+
+    .btn:hover{ 
+        background:var(--secondary); 
+    }
+
+    .profile{ 
+        width:350px; 
+        height:350px; 
+        min-width:350px;
+        border-radius:50%; 
+        overflow:hidden; 
+        border:6px solid var(--secondary);
+        box-shadow:0 0 35px rgba(196,154,108,.5);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .profile img{ 
+        width:100%; 
+        height:100%; 
+        object-fit:cover; 
+        object-position:center;
+        border-radius:50%;
+    }
+
+    .title{ 
+        text-align:center; 
+        margin-bottom:50px; 
+    } 
+    
+    .title h2{ 
+        font-size:2.2rem; 
+        color:var(--secondary); 
+    }
+
+    .about{ 
+        background:var(--card); 
+        border-radius: 20px; 
+        padding: 40px; 
+        line-height: 2; 
+        text-align: justify;
+    }
+
+    .about p{
+    text-indent: 40px;
+    }
+
+    .timeline{ 
+        position:relative; 
+        margin-top:40px; 
+    }
+
+    .timeline::before{ 
+        content:''; 
+        position:absolute; 
+        left:20px; 
+        width:3px; 
+        height:100%; 
+        background:var(--secondary); 
+    }
+
+    .timeline-item{ 
+        margin-left:60px; 
+        margin-bottom:40px; 
+        background:var(--card); 
+        padding:20px; 
+        border-radius:15px; 
+        position:relative; 
+    }
+
+    .timeline-item::before{ 
+        content:''; 
+        position:absolute; 
+        left:-48px; 
+        top:25px; 
+        width:18px; 
+        height:18px; 
+        background:var(--secondary); 
+        border-radius:50%; 
+    }
+
+    .grid{ 
+        display:grid; 
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); 
+        gap:25px; 
+    }
+
+    .card{ 
+        background: rgba(255,255,255,0.04); 
+        border:1px solid rgba(255,255,255,0.08); 
+        backdrop-filter: blur(10px); 
+        padding:25px; 
+        border-radius:20px; 
+        transition:.3s; 
+    }
+
+    .card:hover{ 
+        transform:translateY(-8px); 
+        box-shadow:0 10px 30px rgba(196,154,108,.25);
+    } 
+    
+    .card h3{ 
+        color:var(--secondary); 
+        margin-bottom:10px; 
+    }
+
+    .project-link{ 
+        color:var(--secondary); 
+        text-decoration:none; 
+    } 
+    
+    .project-link:hover{ 
+        text-decoration:underline; 
+    }
+
+    .contact{ 
+        text-align:center; 
+    } 
+    
+    .contact a{ 
+        color:var(--secondary); 
+        text-decoration:none; 
+    }
+
+    .contact h3{ 
+        color: var(--secondary); 
+        margin-bottom: 10px; 
+    }
+
+    .contact a{ 
+        color: white; 
+        text-decoration: none; 
+        font-size: 18px; 
+        transition: .3s; 
+    }
+
+    .contact a:hover{ 
+        color: var(--secondary); 
+    }
+
+    .certificate-card{
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.certificate-card:hover{
+    transform: translateY(-8px);
+}
+
+.certificate-card img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.certificate-content{
+    padding: 20px;
+}
+
+.certificate-content h3{
+    color: var(--secondary);
+    margin-bottom: 10px;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:#090909;
+    color:#999;
+}
+
+    footer{ 
+        text-align:center; 
+        padding:25px; 
+        background:#090909; 
+        color:#999; 
+    }
+
+    @media(max-width:768px){ 
+
+    .hero{ 
+        flex-direction:column-reverse; 
+        text-align:center; 
+    }
+
+    .hero-text h1{ 
+        font-size:2.2rem; 
+    }
+
+    .profile{ 
+        width:250px; 
+        height:250px; 
+        min-width:250px;
+    } 
+    }
+    </style>
+</head>
+
+<nav>
+    <div class="logo">DSP</div>
+    <ul>
+        <li><a href="#about">Tentang</a></li> 
+        <li><a href="#education">Pendidikan</a></li> 
+        <li><a href="#skills">Skill</a></li> 
+        <li><a href="#projects">Proyek</a></li> 
+        <li><a href="#certificate">Sertifikat</a></li> 
+        <li><a href="#contact">Kontak</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-text" data-aos="fade-right">
+        <h1>Halo, Saya <span>Dewy Sheilla Pratama</span></h1>
+        <p>
+            Mahasiswa prodi informatika yang sedang menempuh pendidikan dan senang mendalami dunia teknologi.
+            Saya berfokus pada pengembangan perangkat lunak, desain antarmuka, serta pengelolaan sistem basis data.
+            Selalu berusaha belajar hal baru, mengasah kemampuan pemecahan masalah, dan membangun solusi yang bermanfaat serta
+            mudah digunakan.
+        </p>
+
+        <a href="#contact" class="btn">Hubungi Saya</a>
+    </div>
+
+    <div class="profile" data-aos="zoom-in">
+        <img src="me.jpeg" alt="Foto Profil">
+    </div>
+</section>
+
+<section id="about">
+    <div class="title">
+        <h2>Tentang Saya</h2>
+    </div>
+
+    <div class="about" data-aos="fade-up">
+        <p>
+        Saya adalah Dewy Sheilla Pratama, mahasiswa prodi informatika yang sedang menempuh jenjang pendidikan tinggi dan terus
+        berupaya mengembangkan diri di bidang teknologi. Selama masa studi, saya mempelajari berbagai materi dasar hingga
+        penerapan nyata, mulai dari pemrograman, struktur data, perancangan basis data, hingga prinsip desain antarmuka yang
+        nyaman bagi pengguna.
+        
+        Bagi Saya, ilmu informatika bukan hanya sekedar kode atau teori, melainkan sarana untuk menyelesaikan masalah dan menciptakan
+        kemudahan bagi banyak orang. Saya senang mempelajari hal-hal baru, beradaptasi dengan perkembangan teknologi yang sangat cepat,
+        serta melatih ketelitian dan logika berpikir dalam setiap tugas maupun proyek yang saya kerjakan.
+        
+        Saat ini saya sedang memperdalam kemampuan di bidang pengembangan aplikasi berbasis web dan sistem informasi, serta berkomitmen
+        untuk terus belajar agar kelak dapat menjadi tenaga ahli yang kompeten dan mampu memberikan kontribusi positif di lingkungan
+        sekitar maupun dunia kerja.</p>
+    </div>
+</section>
+
+<section id="education">
+    <div class="title">
+        <h2>Pendidikan</h2>
+    </div>
+
+    <div class="timeline">
+        <div class="timeline-item" data-aos="fade-left">
+            <h3>SMP</h3>
+            <p>SMPN 1 PANTAI CERMIN</p>
+            <small>2019-2022</small>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-left"> 
+            <h3>SMA/SMK</h3> 
+            <p>SMAN 1 PANTAI CERMIN</p> 
+            <small>2022-2025</small> 
+        </div>
+
+        <div class="timeline-item" data-aos="fade-left"> 
+            <h3>Kuliah</h3> 
+            <p>Universitas Satya Terra Bhinneka</p> 
+            <small>2025-Sekarang</small> 
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <div class="title">
+        <h2>Skills</h2>
+    </div>
+
+    <div class="grid">
+        <div class="card" data-aos="zoom-in"> 
+            <h3>JavaScript</h3> 
+            <p>Sedikit paham membuat halaman web interaktif,
+               logika dinamis, dan manipulasi DOM.</p> 
+        </div>
+
+        <div class="card" data-aos="zoom-in"> 
+            <h3>HTML & CSS</h3> 
+            <p>Sedikit bisa membangun struktur halaman web yang
+               semantik dan tampilan yang responsif.</p> 
+        </div>
+
+        <div class="card" data-aos="zoom-in"> 
+            <h3>MySQL</h3> 
+            <p>Bisa merancang dan mengelola database
+               relasional untuk aplikasi web.</p> 
+        </div>
+
+        <div class="card" data-aos="zoom-in"> 
+            <h3>Python</h3> 
+            <p>Sedikit bisa menulis skrip, logika backend sederhana, dan
+               tugas pemrograman dasar.</p> 
+        </div>
+
+        <div class="card" data-aos="zoom-in"> 
+            <h3>Figma</h3> 
+            <p>Merancang tampilan antarmuka dan prototype
+               interaktif aplikasi mobile maupun web.</p> 
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="title"> 
+        <h2>Proyek</h2> 
+    </div>
+
+    <div class="grid">
+        <div class="card" data-aos="fade-up">
+            <h3>Design Aplikasi Emergency Call</h3>
+            <p>
+                Desain aplikasi layanan panggilan darurat terpadu yang memudahkan 
+                masyarakat menghubungi layanan penting dalam satu platform. Mencakup
+                layanan Pemadam Kebakaran, Kepolisian, Ambulans, dan Tim SAR. Dirancang dengan
+                antarmuka yang intuitif agar mudah digunakan dalam situasi darurat.
+            </p>
+
+            <a class="project-link"
+            href="https://www.figma.com/design/b8J3FBAc9CPiyPvrqVFwRS/SiagaID---Project-Group-5?m=auto&t=plu09fAgWn9to5Ox-6" target="_blank"> 
+            Lihat Proyek →
+            </a>
+        </div>
+
+        <div class="card" data-aos="fade-up"> 
+            <h3>Website Portofolio Pribadi</h3>
+            <p>
+                Merancang dan membangun website portofolio responsif sebagai identitas digital personal.
+            </p>
+        </div>
+    
+    </div>
+</section>
+
+<section id="certificate">
+    <div class="title">
+        <h2>Sertifikat</h2>
+    </div>
+
+    <div class="grid">
+
+        <div class="certificate-card">
+            <a href="sertifikat1.jpg" target="_blank">
+                <img src="python.jpeg" alt="Sertifikat 1">
+            </a>
+
+            <div class="certificate-content">
+                <h3>Python</h3>
+            </div>
+        </div>
+
+        <div class="certificate-card">
+            <a href="sertifikat2.jpg" target="_blank">
+                <img src="sdgs.jpeg" alt="Sertifikat 2">
+            </a>
+
+            <div class="certificate-content">
+                <h3>SDGS</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact"> 
+    <div class="title"> 
+        <h2>Kontak</h2> 
+    </div>
+
+    <div class="contact" data-aos="fade-up"> 
+        <h3>Email</h3>
+        <p>
+            <a href="mailto:dewysela@gmail.com"> 📧 dewysela@gmail.com </a>
+        </p> 
+
+        <br>
+
+        <h3>Instagram</h3>
+        <p>
+            <a href="https://instagram.com/itzwyla_09" target="_blank"> 📷 @itzwyla_09 </a>
+        </p>
+
+    </div>
+</section>
+
+<footer> © 2026 Dewy Sheilla Pratama | Portfolio Website </footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script> 
+AOS.init({ 
+    duration:1000, 
+    once:true 
+}); 
+</script>
+    
+</body>
+</html>
